@@ -1,0 +1,31 @@
+version: "3.9"
+
+services:
+  db:
+    image: postgres:18
+    container_name: postgres_container
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: Futech
+      POSTGRES_DB: peoplecount_Futech
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    ports:
+      - "5433:5432"
+
+  app:
+    build: .
+    container_name: fastapi_container
+    depends_on:
+      - db
+    restart: always
+    environment:
+      DATABASE_URL: "postgresql+psycopg2://postgres:Futech@db:5432/peoplecount_Futech"
+    ports:
+      - "2000:2000"
+    volumes:
+      - .:/app
+
+volumes:
+  db_data:
